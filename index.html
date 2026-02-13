@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bhumika ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(135deg,#ff4d6d,#ffb3c6);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI',sans-serif;
+overflow:hidden;
+}
+.card{
+background:white;
+padding:25px;
+border-radius:25px;
+width:92%;
+max-width:380px;
+text-align:center;
+box-shadow:0 25px 60px rgba(0,0,0,0.3);
+}
+h1{color:#ff4d6d;}
+#typing{color:#ff4d6d;font-size:18px;margin:10px 0;}
+button{
+padding:10px 20px;
+border:none;
+border-radius:25px;
+margin:10px;
+font-size:16px;
+cursor:pointer;
+}
+.yes{background:#ff4d6d;color:white;}
+.no{background:#aaa;color:white;}
+.slideshow img{
+width:100%;
+border-radius:15px;
+display:none;
+margin-top:10px;
+}
+video{
+width:100%;
+border-radius:15px;
+margin-top:10px;
+}
+.heart{
+position:absolute;
+bottom:-10px;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(0);opacity:0}
+50%{opacity:1}
+100%{transform:translateY(-100vh);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<h1>Bhumika 💖</h1>
+<div id="typing"></div>
+
+<video autoplay loop muted>
+<source src="love.mp4" type="video/mp4">
+</video>
+
+<div class="slideshow">
+<img src="img1.jpg">
+<img src="img2.jpg">
+<img src="img3.jpg">
+</div>
+
+<div>
+<button class="yes" onclick="yesClicked()">YES 💍</button>
+<button class="no" onclick="moveNo(this)">NO 😢</button>
+</div>
+
+<button onclick="location.href='wishes.html'">
+Friendship Wishes 💌
+</button>
+
+</div>
+
+<script>
+let text="Bhumika ❤️ Will You Be My Forever Friend & Love? 💍";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML=text.substring(0,i+1);
+i++;
+setTimeout(type,80);
+}
+}
+type();
+
+let slides=document.querySelectorAll(".slideshow img");
+let index=0;
+slides[0].style.display="block";
+setInterval(()=>{
+slides[index].style.display="none";
+index=(index+1)%slides.length;
+slides[index].style.display="block";
+},2500);
+
+function yesClicked(){
+alert("Yayyy 💖 Bhumika said YES!");
+for(let i=0;i<50;i++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.style.position="absolute";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+heart.style.fontSize="25px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),2000);
+}
+}
+
+function moveNo(btn){
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"%";
+btn.style.top=Math.random()*80+"%";
+}
+
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*3+4)+"s";
+document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
